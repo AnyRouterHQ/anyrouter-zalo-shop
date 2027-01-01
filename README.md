@@ -3,7 +3,7 @@
 > Takes orders in Vietnamese, where your customers already chat.
 
 A bot for your Zalo Official Account. Customers ask about sizes and order in
-Vietnamese; it answers through [AnyRouter](https://anyrouter.dev).
+Vietnamese; it answers through [AnyRouter](https://anyrouter.dev/?utm_source=github&utm_medium=readme&utm_campaign=anyrouter-zalo-shop).
 
 ```
 Shop còn size M không ạ?
