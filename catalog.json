@@ -1,0 +1,8 @@
+{
+  "shop": "Shop Mẫu",
+  "shipping_fee": 30000,
+  "products": [
+    { "id": "ao-thun", "name": "Áo thun cotton", "price": 150000, "stock": { "S": 5, "M": 8, "L": 3, "XL": 0 } },
+    { "id": "quan-jean", "name": "Quần jean ống đứng", "price": 390000, "stock": { "M": 4, "L": 2 } }
+  ]
+}
