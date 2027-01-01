@@ -24,6 +24,7 @@ test("an order needs a yes, and code sets the price and stock", async (t) => {
   assert.equal(second.order.total, 330000)
   assert.equal(state.sold["ao-thun/M"], 2)
   assert.equal(state.customers.u1.profile.address, order.address)
+  assert.deepEqual(state.customers.u1.history, [])
 })
 
 test("a question that starts with có is not a yes, and không cancels", async (t) => {

@@ -67,7 +67,9 @@ export async function turn(catalog, state, userId, text, { now = Date.now(), ...
     for (const item of order.items) state.sold[`${item.id}/${item.size}`] = (state.sold[`${item.id}/${item.size}`] ?? 0) + item.qty
     const placed = { id: `DH${now.toString(36).toUpperCase()}`, userId, at: new Date(now).toISOString(), ...draft }
     customer.profile = { name: draft.name, phone: draft.phone, address: draft.address }
-    return remember({ reply: `Dạ shop đã nhận đơn ${placed.id}, tổng ${money(placed.total)}. Cảm ơn anh/chị ạ!`, order: placed })
+    // A placed order leaves the chat, so the model cannot put its items into the next one.
+    customer.history = []
+    return { reply: `Dạ shop đã nhận đơn ${placed.id}, tổng ${money(placed.total)}. Cảm ơn anh/chị ạ!`, order: placed }
   }
   if (customer.pending && NO.test(message)) {
     customer.pending = null
@@ -86,7 +88,7 @@ Danh mục và tồn kho: ${JSON.stringify(stockOf(catalog, state))}
 Phí giao: ${catalog.shipping_fee}
 Khách cũ (nếu có): ${JSON.stringify(customer.profile)}. Nếu khách có địa chỉ cũ và muốn mua, hỏi có giao về địa chỉ cũ không.
 Đơn đang chờ xác nhận: ${JSON.stringify(customer.pending?.order ?? null)}
-Không bao giờ nói đơn đã được đặt; hệ thống sẽ làm việc đó.
+Không bao giờ nói đơn đã được đặt; hệ thống sẽ làm việc đó. Không tự tính hay ghi tổng tiền; hệ thống sẽ gửi tổng.
 Trả về JSON: {"reply": string, "handoff": boolean, "order": null hoặc {"items":[{"id":string,"size":string,"qty":number}], "name": string|null, "phone": string|null, "address": string|null}}.
 Chỉ điền "order" khi khách muốn đặt mua. Chỉ điền địa chỉ, số điện thoại khách đã nói hoặc đã đồng ý dùng lại. "handoff" là true khi khách khiếu nại, đòi gặp người, hoặc hỏi ngoài khả năng.`,
         },
